@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adarsh Malviya - Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(120deg, #600f60ff, #041d8eff, #600f60ff);
+      background-size: 100%;
+      height:  50%;
+      width: 100%;
+      animation: gradientShift 6s ease infinite;
+      color: #fff;
+      padding: 60px 30px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+      max-width: 1000px;
+      margin: auto;
+      flex-wrap: wrap;
+    }
+
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      border: 1px solid #fff;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+    }
+
+    .header-text {
+      text-align: left;
+      max-width: 600px;
+    }
+
+    .header-text h1 {
+      font-size: 2.8rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .header-text .role {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .header-text .tagline {
+      font-style: italic;
+      margin-bottom: 20px;
+      color: #e0e0e0;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #fff;
+      color: #041d8e;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: #041d8e;
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+
+    nav.main-nav {
+      background: rgba(243, 253, 252, 1);
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      text-align: center;
+      z-index: 1000;
+    }
+
+    nav.main-nav a {
+      color: #241e1eff;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s, border-bottom 0.3s;
+      padding-bottom: 5px;
+    }
+
+    nav.main-nav a:hover {
+      color: #009cdfff;
+      border-bottom: 2px solid #009cdfff;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      border-left: 6px solid #3498db;
+      padding-left: 12px;
+      font-size: 1.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .skills-bar {
+      margin: 15px 0;
+    }
+
+    .bar {
+      background: #e0e0e0;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 20px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, #5b1d78ff, #151e5fff);
+      text-align: right;
+      padding-right: 10px;
+      font-size: 0.8rem;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 20px;
+    }
+    #contact a {
+    text-decoration: none;
+    color: #041d8e; 
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+
+  #contact a:hover {
+    color: #009cdfff; 
+  }
+
+
+    footer {
+      background: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 30px;
+    }
+
+    @media(max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .header-text {
+        text-align: center;
+      }
+      .header-text h1 { font-size: 2.2rem; }
+      .header-text .role { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="main-nav"> 
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+ 
+  <header> 
+    <div class="header-content">
+      <img src="Adarsh_image.png" alt="Profile Photo" class="profile-img">
+      <div class="header-text">
+        <h1>Adarsh Malviya</h1>
+        <p class="role">Aspiring Software Developer | Java | Web Dev</p>
+        <p class="tagline">“Turning ideas into reality with code.”</p>
+        <div class="social-links"> 
+          <a href="mailto:adarshmalviya4121@gmail.com" class="btn">Email</a> 
+          <a href="http://www.linkedin.com/in/malviyaadarsh" target="_blank" class="btn">LinkedIn</a>
+          <a href="http://github.com/AdyAdarsh" target="_blank" class="btn">GitHub</a> 
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I am an aspiring software developer with a solid foundation in programming languages including C, Java, and SQL. My enthusiasm for problem-solving drives my innovation in software solutions. With experience in leading projects and a passion for technology, I am eager to contribute my skills to impactful projects in the software development field.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Smart Assessment Platform</h3>
+          <p><strong>Tech:</strong> Java | Team Lead</p>
+          <p>A platform to help teachers conduct MCQ-based tests online. Involved in documentation and project layout design.</p>
+        </div>
+        <div class="card">
+          <h3>Decentralized Image Sharing</h3>
+          <p><strong>Tech:</strong> Blockchain | Solidity | IPFS</p>
+          <p>Decentralized application for image sharing using Pinata and IPFS. Led team and smart contract development.</p>
+        </div>
+        <div class="card">
+          <h3>E-Commerce Website</h3>
+          <p><strong>Tech:</strong> HTML | CSS</p>
+          <p>Designed and developed the frontend for an e-commerce website.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-bar"><p>Java</p><div class="bar"><div class="bar-fill" style="width: 90%;">90%</div></div></div>
+      <div class="skills-bar"><p>C</p><div class="bar"><div class="bar-fill" style="width: 85%;">85%</div></div></div>
+      <div class="skills-bar"><p>SQL</p><div class="bar"><div class="bar-fill" style="width: 90%;">90%</div></div></div>
+      <div class="skills-bar"><p>HTML & CSS</p><div class="bar"><div class="bar-fill" style="width: 95%;">95%</div></div></div>
+      <div class="skills-bar"><p>Tools - Git, Vs-code, Eclipse</p><div class="bar"><div class="bar-fill" style="width: 90%;">90%</div></div></div>
+      <div class="skills-bar"><p>OS - Windows, Ubuntu</p><div class="bar"><div class="bar-fill" style="width: 91%;">91%</div></div></div>
+    </section>
+
+    <section id="skills">
+      <h2>Soft Skills</h2>
+      <div class="skills-bar"><p>Problem solving</p><div class="bar"><div class="bar-fill" style="width: 90%;">90%</div></div></div>
+      <div class="skills-bar"><p>Leadership Skills</p><div class="bar"><div class="bar-fill" style="width: 85%;">85%</div></div></div>
+      <div class="skills-bar"><p>Management</p><div class="bar"><div class="bar-fill" style="width: 85%;">85%</div></div></div>
+      <div class="skills-bar"><p>Teamwork</p><div class="bar"><div class="bar-fill" style="width: 95%;">95%</div></div></div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="grid">
+        <div class="card"><h3>B.Tech in CSE (Blockchain)</h3><p>Samrat Ashok Technological Institute, Vidisha (2021–2025)</p></div>
+        <div class="card"><h3>12th (PCM) – MP Board</h3><p>Sunrise Higher Secondary School, Timarni (2020–2021)</p></div>
+        <div class="card"><h3>10th – CBSE Board</h3><p>Knowledge Public School, Timarni (2018–2019)</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+  <h2>Contact Me</h2>
+  <p>&#9993; <a href="mailto:adarshmalviya4121@gmail.com">adarshmalviya4121@gmail.com</a></p>
+  <p>&#9742; <a href="tel:+91-9340110693">+91-9340110693</a></p>
+</section>
+  </div>
+
+  
+  <footer>
+    <p>&copy; 2025 Adarsh Malviya | Designed using HTML & CSS</p>
+  </footer>
+
+</body>
+</html>
